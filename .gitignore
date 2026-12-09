@@ -1,0 +1,10 @@
+# Archivos de copia de seguridad y certificados sensibles
+kea1/*
+!kea1/.gitkeep
+kea2/*
+!kea2/.gitkeep
+*.tar.gz
+*.gz
+*.key
+*.pem
+*.crt
