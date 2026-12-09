@@ -13,7 +13,6 @@ Repositorio con los scripts y documentación para realizar copias de seguridad, 
   - [`puntos/02-copia-de-seguridad.md`](puntos/02-copia-de-seguridad.md)
   - [`puntos/03-instalacion-y-restauracion.md`](puntos/03-instalacion-y-restauracion.md)
   - [`puntos/04-comprobacion-y-firewall.md`](puntos/04-comprobacion-y-firewall.md)
-- `instrucciones.txt`: Notas originales de instalación, comprobación y rutas de archivos.
 
 ## Uso rápido
 
