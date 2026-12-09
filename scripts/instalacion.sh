@@ -2,6 +2,7 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 
 KEA1_IP=""
 KEA2_IP=""
@@ -82,7 +83,7 @@ run_remote_root() {
 restore_server() {
     local name="$1"
     local ip="$2"
-    local archive_path="$SCRIPT_DIR/$name/${name}_backup.tar.gz"
+    local archive_path="$REPO_ROOT/backups/$name/${name}_backup.tar.gz"
 
     if [[ ! -f "$archive_path" ]]; then
         echo "Error: No se encuentra el archivo de copia '$archive_path'. Ejecuta primero copiaskeas.sh." >&2
@@ -128,4 +129,4 @@ restore_server() {
 restore_server "kea1" "$KEA1_IP"
 restore_server "kea2" "$KEA2_IP"
 
-echo "=== Instalacion y restauracion completadas. Puedes verificar los servicios con ./comprobacion.sh ==="
+echo "=== Instalacion y restauracion completadas. Puedes verificar los servicios con ./scripts/comprobacion.sh ==="

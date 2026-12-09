@@ -1,8 +1,5 @@
-# Archivos de copia de seguridad y certificados sensibles
-kea1/*
-!kea1/.gitkeep
-kea2/*
-!kea2/.gitkeep
+# Copias de seguridad locales y certificados sensibles
+backups/
 *.tar.gz
 *.gz
 *.key

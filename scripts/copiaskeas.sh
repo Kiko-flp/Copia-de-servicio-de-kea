@@ -2,6 +2,7 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 
 KEA1_IP=""
 KEA2_IP=""
@@ -13,7 +14,7 @@ usage() {
 Uso: $(basename "$0") [opciones]
 
 Realiza una copia de seguridad de los archivos de configuracion de KEA1 y KEA2
-y los comprime en archivos .tar.gz dentro de kea1/ y kea2/.
+y los comprime en archivos .tar.gz dentro de backups/kea1 y backups/kea2.
 
 Opciones:
   --kea1 IP          IP del servidor KEA1 origen
@@ -65,7 +66,7 @@ fi
 backup_server() {
     local name="$1"
     local ip="$2"
-    local dest_dir="$SCRIPT_DIR/$name"
+    local dest_dir="$REPO_ROOT/backups/$name"
     local staging_dir
     staging_dir="$(mktemp -d)"
 
