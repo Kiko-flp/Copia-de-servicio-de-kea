@@ -1,6 +1,6 @@
 # 4. Comprobación de Servicios y Cortafuegos (`scripts/comprobacion.sh`)
 
-El script `scripts/comprobacion.sh` automatiza las verificaciones recogidas en `instrucciones.txt` para confirmar que ambos nodos están sanos y comunicándose correctamente.
+El script `scripts/comprobacion.sh` automatiza las verificaciones para confirmar que ambos nodos están sanos y comunicándose correctamente.
 
 ## Qué comprueba
 
