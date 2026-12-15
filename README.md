@@ -28,3 +28,24 @@ Repositorio con los scripts y documentación para realizar copias de seguridad, 
 ```
 
 Si omites los parámetros, los scripts te pedirán las IPs, usuario y contraseñas de forma interactiva. Ejecuta `--help` en cualquier script para ver todas sus opciones.
+
+### Prerrequisitos
+
+- **Sistema operativo:** Debian 12/13 o Ubuntu 22.04/24.04 con acceso `root` / `sudo`.
+- **Red / Puertos:** `22/TCP` (SSH), `67/UDP` (DHCP) y `8000-8001/TCP` (`kea-ctrl-agent` HA).
+- **Paquetes requeridos:** `kea-dhcp4-server`, `kea-ctrl-agent`, `keepalived`, `iptables`, `nmap`, `curl`.
+
+### Esquema de infraestructura y servicios
+
+**Leyenda:** 🟣 Importante · 🔵 Red interna HA (`192.168.10.0/24`)
+
+```text
+Servicio KEA DHCP en Alta Disponibilidad
+├── 🟣 KEA1 (172.26.10.168 / 🔵 HA 192.168.10.2)     -> kea-dhcp4-server + keepalived + kea-ctrl-agent
+├── 🟣 KEA2 (172.26.11.27  / 🔵 HA 192.168.10.3)     -> kea-dhcp4-server + keepalived + kea-ctrl-agent
+└── Scripts de operación                               -> copiaskeas.sh, instalacion.sh y comprobacion.sh
+```
+
+### Licencia
+
+Este proyecto se distribuye bajo la licencia **GNU General Public License v3.0 (GPL-3.0)**. Consulta el archivo [LICENSE](LICENSE) para más detalles.
