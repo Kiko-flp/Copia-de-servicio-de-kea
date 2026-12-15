@@ -6,3 +6,4 @@ backups/
 *.pem
 *.crt
 *.txt
+*.pdf
